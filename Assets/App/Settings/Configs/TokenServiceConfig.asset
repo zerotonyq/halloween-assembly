@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3e0f5378e1b4d66b956f604728cfdf0, type: 3}
+  m_Name: TokenServiceConfig
+  m_EditorClassIdentifier: Assembly-CSharp::App.Services.Tokens.Config.TokenServiceConfig
+  tokenViewReference:
+    m_AssetGUID: a59c75440d0ae6249b24fa3ba0dd27f8
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  abilities: []
+  partTypes:
+  - {fileID: 11400000, guid: 28c819c168e16ab429eed09bde68f5ad, type: 2}
+  ghostTypes:
+  - {fileID: 11400000, guid: 1e62c403e1eda164eb4ec2dda85a13b3, type: 2}
+  references:
+    version: 2
+    RefIds: []
