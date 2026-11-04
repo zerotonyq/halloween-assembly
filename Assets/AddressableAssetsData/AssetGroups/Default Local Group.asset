@@ -15,6 +15,16 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: 7183275f4306160488e214ecfa384e80
   m_SerializeEntries:
+  - m_GUID: 2696111c93eb5f849a3e97dfecb682d5
+    m_Address: Assets/App/Prefabs/hudContainer.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 559613cc550d0ef4285815df0ee3f9ca
+    m_Address: Assets/App/Prefabs/graveView.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a59c75440d0ae6249b24fa3ba0dd27f8
     m_Address: tokenView
     m_ReadOnly: 0

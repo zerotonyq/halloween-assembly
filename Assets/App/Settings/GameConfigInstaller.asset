@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::App.DI.GameConfigInstaller
   tokenServiceConfig: {fileID: 11400000, guid: 775c797e001e7ff40aee54225badf18e, type: 2}
   dayNightCycleServiceConfig: {fileID: 11400000, guid: e64e3463db637cb41b77cab86c15ada8, type: 2}
+  graveyardServiceConfig: {fileID: 11400000, guid: 6d41e10cdb25f514599938726a4c843d, type: 2}
+  hudServiceConfig: {fileID: 11400000, guid: 617300ca950507f4a889c71fe7493412, type: 2}

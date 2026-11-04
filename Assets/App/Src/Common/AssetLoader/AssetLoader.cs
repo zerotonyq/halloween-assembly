@@ -8,7 +8,7 @@ namespace App.Common.AssetLoader
     public class AssetLoader : IAssetLoader
     {
         private readonly Dictionary<AssetReferenceGameObject, GameObject> _prefabs = new();
-        
+
         public async UniTask<T> LoadAsync<T>(AssetReferenceGameObject key)
         {
             var result = (await Addressables.LoadAssetAsync<GameObject>(key));
@@ -16,13 +16,15 @@ namespace App.Common.AssetLoader
 
             return result.GetComponent<T>();
         }
-        
+
         public async UniTask<T> InstantiateAsync<T>(AssetReferenceGameObject key)
         {
-            if (!_prefabs.TryGetValue(key, out var result))
-                await LoadAsync<T>(key);
-            
-            return Object.Instantiate(result).GetComponent<T>();
+            if (_prefabs.TryGetValue(key, out var result))
+                return Object.Instantiate(result).GetComponent<T>();
+
+            await LoadAsync<T>(key);
+
+            return Object.Instantiate(_prefabs[key]).GetComponent<T>();
         }
     }
 }

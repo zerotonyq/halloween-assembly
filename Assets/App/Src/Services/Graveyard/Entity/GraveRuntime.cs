@@ -4,7 +4,17 @@ namespace App.Services.Graveyard.Entity
 {
     public class GraveRuntime
     {
-        public GraveRuntime(IGraveView view) => View = view;
+        private readonly IGraveyardService _service;
+
+        public GraveRuntime(IGraveView view, IGraveyardService service)
+        {
+            _service = service;
+            View = view;
+            View.Clicked += OnGraveViewClicked;
+        }
+
+        private void OnGraveViewClicked() => _service.DigGrave(View);
+
         public IGraveView View { get; }
 
         public void Activate() => View.Activate();

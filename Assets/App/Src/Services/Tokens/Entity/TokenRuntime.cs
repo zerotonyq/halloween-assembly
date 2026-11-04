@@ -1,7 +1,7 @@
 ﻿using App.Common;
 using App.Services.Ghosts.Core.Types;
 
-namespace App.Services.Tokens._Base
+namespace App.Services.Tokens.Entity
 {
     public class TokenRuntime
     {
@@ -16,6 +16,7 @@ namespace App.Services.Tokens._Base
             Part = part;
             Scare = scare;
             View = view;
+            View.StartFloating();
         }
     }
 }

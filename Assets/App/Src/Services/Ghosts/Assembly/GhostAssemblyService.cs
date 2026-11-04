@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using App.Services._Base;
 using App.Services.Ghosts.Core;
 using App.Services.Ghosts.Core.Types;
+using App.Services.Ghosts.Entity;
 using UnityEngine;
 
 namespace App.Services.Ghosts.Assembly

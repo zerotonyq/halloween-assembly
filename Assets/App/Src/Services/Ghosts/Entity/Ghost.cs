@@ -1,4 +1,4 @@
-﻿namespace App.Services.Ghosts.Core
+﻿namespace App.Services.Ghosts.Entity
 {
     public class Ghost
     {

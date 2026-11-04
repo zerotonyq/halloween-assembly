@@ -1,34 +1,48 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using App.Common.AssetLoader;
+using App.Common.SceneContainer;
 using App.Services._Base;
 using App.Services.Graveyard.Entity;
+using App.Services.Souls;
+using App.Services.Tokens;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
 
 namespace App.Services.Graveyard
 {
-    public class GraveyardService : IGameService
+    public class GraveyardService : IGraveyardService, IGameService
     {
         public int CurrentGraveCount => _places.Count(a => !a.Empty);
         
         private readonly GraveyardServiceConfig _config;
+        private readonly SoulService _soulService;
+        private readonly ITokenService _tokenService;
+        private readonly ISceneContainer _sceneContainer;
         private readonly IAssetLoader _assetLoader;
         private readonly List<GravePlace> _places = new();
         private readonly Queue<GraveRuntime> _gravesPool = new();
         private Vector2 _startPoint;
 
         [Inject]
-        public GraveyardService(IAssetLoader assetLoader, GraveyardServiceConfig config)
+        public GraveyardService(
+            IAssetLoader assetLoader, 
+            GraveyardServiceConfig config, 
+            SoulService soulService,
+            ITokenService tokenService,
+            ISceneContainer sceneContainer)
         {
             _assetLoader = assetLoader;
             _config = config;
+            _soulService = soulService;
+            _tokenService = tokenService;
+            _sceneContainer = sceneContainer;
         }
 
         public async UniTask InitializeAsync()
         {
-            _startPoint = _config.startPointPosition;
+            _startPoint = _sceneContainer.GraveStartPoint.position;
 
             await FillGravesPool(_config.startPlacesCount);
 
@@ -46,7 +60,7 @@ namespace App.Services.Graveyard
 
         public void DigGrave(IGraveView grave)
         {
-            var place = _places.Find(a => a.Grave.View == grave);
+            var place = _places.Find(a => a.Grave != null && a.Grave.View == grave);
 
             if (place == null)
                 return;
@@ -55,6 +69,9 @@ namespace App.Services.Graveyard
             
             _gravesPool.Enqueue(place.Grave);
             
+            _tokenService.CreateAsync(place.Grave.View.Position).Forget();
+            _soulService.Increase(1);
+
             place.Grave = null;
         }
 
@@ -62,7 +79,7 @@ namespace App.Services.Graveyard
         {
             for (var i = 0; i < _config.startPlacesCount; i++)
             {
-                _places.Add(new GravePlace(_startPoint - i * Vector2.right));
+                _places.Add(new GravePlace(_startPoint - i * _config.placeGap * Vector2.right));
                 await PlaceGraveAsync();
             }
         }
@@ -84,22 +101,7 @@ namespace App.Services.Graveyard
                 return item;
             
             var view = await _assetLoader.InstantiateAsync<IGraveView>(_config.graveViewReference);
-            return new GraveRuntime(view);
-        }
-    }
-
-    internal class GravePlace
-    {
-        public Vector2 Position;
-        public GraveRuntime Grave;
-        public bool Empty => Grave == null;
-
-        public GravePlace(Vector2 position) => Position = position;
-
-        public void SetGrave(GraveRuntime graveRuntime)
-        {
-            Grave = graveRuntime;
-            Grave.MoveTo(Position);
+            return new GraveRuntime(view, this);
         }
     }
 }
