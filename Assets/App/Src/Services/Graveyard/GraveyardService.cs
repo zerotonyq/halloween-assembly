@@ -6,6 +6,7 @@ using App.Services._Base;
 using App.Services.Graveyard.Entity;
 using App.Services.Souls;
 using App.Services.Tokens;
+using App.Services.Tokens.Factory;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
@@ -18,7 +19,7 @@ namespace App.Services.Graveyard
         
         private readonly GraveyardServiceConfig _config;
         private readonly SoulService _soulService;
-        private readonly ITokenService _tokenService;
+        private readonly ITokenFactory _tokenFactory;
         private readonly ISceneContainer _sceneContainer;
         private readonly IAssetLoader _assetLoader;
         private readonly List<GravePlace> _places = new();
@@ -30,13 +31,13 @@ namespace App.Services.Graveyard
             IAssetLoader assetLoader, 
             GraveyardServiceConfig config, 
             SoulService soulService,
-            ITokenService tokenService,
+            ITokenFactory tokenFactory,
             ISceneContainer sceneContainer)
         {
             _assetLoader = assetLoader;
             _config = config;
             _soulService = soulService;
-            _tokenService = tokenService;
+            _tokenFactory = tokenFactory;
             _sceneContainer = sceneContainer;
         }
 
@@ -69,7 +70,7 @@ namespace App.Services.Graveyard
             
             _gravesPool.Enqueue(place.Grave);
             
-            _tokenService.CreateAsync(place.Grave.View.Position).Forget();
+            _tokenFactory.CreateAsync(place.Grave.View.Position).Forget();
             _soulService.Increase(1);
 
             place.Grave = null;
@@ -91,7 +92,7 @@ namespace App.Services.Graveyard
                 var runtime = await GetOrCreateGrave();
                 runtime.Deactivate();
                 _gravesPool.Enqueue(runtime);
-                await UniTask.Delay(1000);
+                await UniTask.Delay(100);
             }
         }
 

@@ -6,6 +6,7 @@ using App.Services.Graveyard;
 using App.Services.Graveyard.Entity;
 using App.Services.Souls;
 using App.Services.Tokens;
+using App.Services.Tokens.Factory;
 using Cysharp.Threading.Tasks;
 using NSubstitute;
 using NUnit.Framework;
@@ -19,14 +20,14 @@ namespace Tests
         private GraveyardServiceConfig _config;
         private IAssetLoader _loader;
         private SoulService _soulService;
-        private ITokenService _tokenService;
+        private ITokenFactory _tokenFactory;
         private ISceneContainer _sceneContainer;
 
         [Test]
         public void Constructor_AllFields_Succeed()
         {
             CreateDependencies();
-            var service = new GraveyardService(_loader, _config, _soulService, _tokenService, _sceneContainer);
+            var service = new GraveyardService(_loader, _config, _soulService, _tokenFactory, _sceneContainer);
 
             Assert.That(service, Is.Not.Null);
         }
@@ -35,7 +36,7 @@ namespace Tests
         public void Initialize_Succeed()
         {
             CreateDependencies();
-            var service = new GraveyardService(_loader, _config, _soulService, _tokenService, _sceneContainer);
+            var service = new GraveyardService(_loader, _config, _soulService, _tokenFactory, _sceneContainer);
 
             _loader
                 .InstantiateAsync<IGraveView>(Arg.Any<AssetReferenceGameObject>())
@@ -48,7 +49,7 @@ namespace Tests
         public async Task Initialize_PlacedGraves_Succeed()
         {
             CreateDependencies();
-            var service = new GraveyardService(_loader, _config, _soulService, _tokenService, _sceneContainer);
+            var service = new GraveyardService(_loader, _config, _soulService, _tokenFactory, _sceneContainer);
 
             _config.startPlacesCount = 5;
 
@@ -66,7 +67,7 @@ namespace Tests
         {
             CreateDependencies();
 
-            var service = new GraveyardService(_loader, _config, _soulService, _tokenService, _sceneContainer);
+            var service = new GraveyardService(_loader, _config, _soulService, _tokenFactory, _sceneContainer);
 
             _config.startPlacesCount = 5;
 
@@ -84,7 +85,7 @@ namespace Tests
         public async Task DigGrave_CountDecremented()
         {
             CreateDependencies();
-            var service = new GraveyardService(_loader, _config, _soulService, _tokenService, _sceneContainer);
+            var service = new GraveyardService(_loader, _config, _soulService, _tokenFactory, _sceneContainer);
 
             _config.startPlacesCount = 1;
 
@@ -106,7 +107,7 @@ namespace Tests
             _loader = Substitute.For<IAssetLoader>();
             _config = Substitute.For<GraveyardServiceConfig>();
             _soulService = Substitute.For<SoulService>();
-            _tokenService = Substitute.For<ITokenService>();
+            _tokenFactory = Substitute.For<ITokenFactory>();
             _sceneContainer = Substitute.For<ISceneContainer>();
         }
     }

@@ -18,11 +18,28 @@ MonoBehaviour:
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
-  abilities: []
+  abilities:
+  - timing: 0
+    icon: {fileID: 0}
+    condition:
+      rid: -2
+    effect:
+      rid: -2
   partTypes:
   - {fileID: 11400000, guid: 28c819c168e16ab429eed09bde68f5ad, type: 2}
+  - {fileID: 11400000, guid: fa7a5c77f4c1c4843a2977315fb4f988, type: 2}
+  - {fileID: 11400000, guid: 76784947ce984f74e972bf386a1188b5, type: 2}
+  - {fileID: 11400000, guid: 75e7f26b6719d0a489494f34b403300c, type: 2}
   ghostTypes:
+  - {fileID: 11400000, guid: 849307fdb29672b4f995574ac90ac337, type: 2}
   - {fileID: 11400000, guid: 1e62c403e1eda164eb4ec2dda85a13b3, type: 2}
+  - {fileID: 11400000, guid: 08b7fd3a47b223246874d6a7c5c10297, type: 2}
+  - {fileID: 11400000, guid: 2f158bcb432790a4490a994aea768ab4, type: 2}
+  InteractLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

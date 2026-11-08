@@ -16,3 +16,7 @@ MonoBehaviour:
   dayNightCycleServiceConfig: {fileID: 11400000, guid: e64e3463db637cb41b77cab86c15ada8, type: 2}
   graveyardServiceConfig: {fileID: 11400000, guid: 6d41e10cdb25f514599938726a4c843d, type: 2}
   hudServiceConfig: {fileID: 11400000, guid: 617300ca950507f4a889c71fe7493412, type: 2}
+  tokenStorageConfig: {fileID: 11400000, guid: f8f4f188dbf3c3c4383fda161134fc91, type: 2}
+  inputMouseServiceConfig: {fileID: 11400000, guid: cf67b1f6b80ac9c499c1c7e44490d1a0, type: 2}
+  ghostAssemblyServiceConfig: {fileID: 11400000, guid: cdfc084ba6d5c42498794b07af5779fa, type: 2}
+  ghostPartFactoryConfig: {fileID: 11400000, guid: d4b61307d6f5a254bb9a9a314676860d, type: 2}

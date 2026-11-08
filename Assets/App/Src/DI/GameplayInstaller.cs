@@ -1,14 +1,16 @@
-﻿using App.Common;
-using App.Common.AssetLoader;
+﻿using App.Common.AssetLoader;
 using App.Common.SceneContainer;
 using App.Services;
 using App.Services.DayNightCycle;
 using App.Services.Ghosts.Assembly;
+using App.Services.Ghosts.Assembly.Parts;
 using App.Services.Graveyard;
 using App.Services.Input;
+using App.Services.Input.Mouse;
 using App.Services.Pause;
 using App.Services.Souls;
-using App.Services.Tokens;
+using App.Services.Tokens.Factory;
+using App.Services.Tokens.Storage;
 using App.Services.UI.Hud;
 using UnityEngine;
 using Zenject;
@@ -26,13 +28,16 @@ namespace App.DI
             Container.BindInterfacesAndSelfTo<PlayerInputService>().AsSingle().NonLazy();
             Container.BindInterfacesAndSelfTo<SoulService>().AsSingle().NonLazy();
             Container.BindInterfacesAndSelfTo<GhostAssemblyService>().AsSingle();
-            Container.BindInterfacesAndSelfTo<TokenService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<TokenFactory>().AsSingle();
             Container.BindInterfacesAndSelfTo<DayNightCycleService>().AsSingle();
             Container.BindInterfacesAndSelfTo<PauseService>().AsSingle().NonLazy();
             Container.BindInterfacesAndSelfTo<Startup>().AsSingle().NonLazy();
             Container.Bind<IAssetLoader>().To<AssetLoader>().AsTransient();
             Container.BindInterfacesAndSelfTo<GraveyardService>().AsSingle();
             Container.BindInterfacesAndSelfTo<HudService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<TokenStorage>().AsSingle();
+            Container.BindInterfacesAndSelfTo<InputMouseService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<GhostPartFactory>().AsSingle();
         }
     }
 }

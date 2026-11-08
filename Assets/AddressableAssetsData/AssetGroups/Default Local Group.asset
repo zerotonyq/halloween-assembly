@@ -15,13 +15,43 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: 7183275f4306160488e214ecfa384e80
   m_SerializeEntries:
+  - m_GUID: 19d216be4993786408da36feabf7e840
+    m_Address: Assets/App/Prefabs/ghostView.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 230a7c2e193aacd45871e35291f220d6
+    m_Address: Assets/App/Prefabs/Characters/skeleton/skeleton_arms.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2696111c93eb5f849a3e97dfecb682d5
     m_Address: Assets/App/Prefabs/hudContainer.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2f8ed6a41c79da740bb2370d5b1c1333
+    m_Address: Assets/App/Prefabs/Characters/skeleton/skeleton_head.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 314add0edc90f0a48b5192ccbc854211
+    m_Address: Assets/App/Prefabs/Characters/skeleton/skeleton_legs.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 44b230b543d3b754393e62d8a780df2a
+    m_Address: Assets/App/Prefabs/Characters/skeleton/skeleton_body.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 559613cc550d0ef4285815df0ee3f9ca
     m_Address: Assets/App/Prefabs/graveView.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c67a56f5b9c74543b6634b35eca8943
+    m_Address: Assets/App/Prefabs/tokenCellView.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

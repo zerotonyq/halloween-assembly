@@ -1,6 +1,10 @@
 ﻿using App.Services.DayNightCycle;
+using App.Services.Ghosts.Assembly;
+using App.Services.Ghosts.Assembly.Parts;
 using App.Services.Graveyard;
+using App.Services.Input.Mouse;
 using App.Services.Tokens.Config;
+using App.Services.Tokens.Storage;
 using App.Services.UI.Hud;
 using UnityEngine;
 using Zenject;
@@ -14,11 +18,19 @@ namespace App.DI
         [SerializeField] private DayNightCycleServiceConfig dayNightCycleServiceConfig;
         [SerializeField] private GraveyardServiceConfig graveyardServiceConfig;
         [SerializeField] private HudServiceConfig hudServiceConfig;
+        [SerializeField] private TokenStorageConfig tokenStorageConfig;
+        [SerializeField] private InputMouseServiceConfig inputMouseServiceConfig;
+        [SerializeField] private GhostAssemblyServiceConfig ghostAssemblyServiceConfig;
+        [SerializeField] private GhostPartFactoryConfig ghostPartFactoryConfig;
         public override void InstallBindings() 
             => Container.BindInstances(
                 tokenServiceConfig, 
                 dayNightCycleServiceConfig,
                 graveyardServiceConfig,
-                hudServiceConfig);
+                hudServiceConfig,
+                tokenStorageConfig,
+                inputMouseServiceConfig,
+                ghostAssemblyServiceConfig,
+                ghostPartFactoryConfig);
     }
 }

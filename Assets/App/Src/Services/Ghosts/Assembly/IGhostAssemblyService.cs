@@ -1,12 +1,10 @@
-﻿using App.Services.Ghosts.Core;
-using App.Services.Ghosts.Core.Types;
-using App.Services.Ghosts.Entity;
+﻿using App.Services.Tokens.Entity;
 
 namespace App.Services.Ghosts.Assembly
 {
     public interface IGhostAssemblyService
     {
-        void AddPart(PartType partType, GhostType ghostType);
-        Ghost Create();
+        bool AddTokenToAssembly(TokenRuntime token);
+        void StartCreation();
     }
 }
