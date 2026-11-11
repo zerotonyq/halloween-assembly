@@ -1,12 +1,14 @@
 ﻿using App.Common.AssetLoader;
 using App.Common.SceneContainer;
+using App.Core.Pool;
 using App.Services;
 using App.Services.DayNightCycle;
 using App.Services.Ghosts.Assembly;
-using App.Services.Ghosts.Assembly.Parts;
+using App.Services.Ghosts.Parts;
 using App.Services.Graveyard;
 using App.Services.Input;
 using App.Services.Input.Mouse;
+using App.Services.Path;
 using App.Services.Pause;
 using App.Services.Souls;
 using App.Services.Tokens.Factory;
@@ -27,7 +29,7 @@ namespace App.DI
             Container.BindInterfacesAndSelfTo<ISceneContainer>().FromInstance(sceneContainer).AsSingle();
             Container.BindInterfacesAndSelfTo<PlayerInputService>().AsSingle().NonLazy();
             Container.BindInterfacesAndSelfTo<SoulService>().AsSingle().NonLazy();
-            Container.BindInterfacesAndSelfTo<GhostAssemblyService>().AsSingle();
+         //   Container.BindInterfacesAndSelfTo<ghostfa>().AsSingle();
             Container.BindInterfacesAndSelfTo<TokenFactory>().AsSingle();
             Container.BindInterfacesAndSelfTo<DayNightCycleService>().AsSingle();
             Container.BindInterfacesAndSelfTo<PauseService>().AsSingle().NonLazy();
@@ -38,6 +40,9 @@ namespace App.DI
             Container.BindInterfacesAndSelfTo<TokenStorage>().AsSingle();
             Container.BindInterfacesAndSelfTo<InputMouseService>().AsSingle();
             Container.BindInterfacesAndSelfTo<GhostPartFactory>().AsSingle();
+            Container.BindInterfacesAndSelfTo<PathService>().AsSingle();
+            Container.Bind(typeof(Pool<>)).AsSingle();
+            Container.Bind(typeof(KeyedPool<,>)).AsSingle();
         }
     }
 }

@@ -1,10 +1,8 @@
-﻿using System;
-using System.Numerics;
-using App.Common;
-using App.Services.Ghosts.Core.Types;
+﻿using App.Common;
+using App.Services.Ghosts.Enums;
+using App.Services.Ghosts.Parts.Enums;
 using App.Services.Tokens.Storage;
 using Cysharp.Threading.Tasks;
-using UnityEngine;
 using Vector2 = UnityEngine.Vector2;
 
 namespace App.Services.Tokens.Entity

@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using App.Services.Abilities;
-using App.Services.Ghosts.Core.Types.Configs;
+using App.Services.Ghosts.Enums;
+using App.Services.Ghosts.Parts.Enums;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 

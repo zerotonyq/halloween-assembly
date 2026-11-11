@@ -1,6 +1,7 @@
 ﻿using App.Services.DayNightCycle;
 using App.Services.Ghosts.Assembly;
-using App.Services.Ghosts.Assembly.Parts;
+using App.Services.Ghosts.Factory;
+using App.Services.Ghosts.Parts;
 using App.Services.Graveyard;
 using App.Services.Input.Mouse;
 using App.Services.Tokens.Config;
@@ -20,7 +21,7 @@ namespace App.DI
         [SerializeField] private HudServiceConfig hudServiceConfig;
         [SerializeField] private TokenStorageConfig tokenStorageConfig;
         [SerializeField] private InputMouseServiceConfig inputMouseServiceConfig;
-        [SerializeField] private GhostAssemblyServiceConfig ghostAssemblyServiceConfig;
+        [SerializeField] private GhostFactoryConfig ghostFactoryConfig;
         [SerializeField] private GhostPartFactoryConfig ghostPartFactoryConfig;
         public override void InstallBindings() 
             => Container.BindInstances(
@@ -30,7 +31,7 @@ namespace App.DI
                 hudServiceConfig,
                 tokenStorageConfig,
                 inputMouseServiceConfig,
-                ghostAssemblyServiceConfig,
+                ghostFactoryConfig,
                 ghostPartFactoryConfig);
     }
 }

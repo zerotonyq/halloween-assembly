@@ -5,6 +5,7 @@ using Zenject;
 
 namespace App.Services.Input.Mouse
 {
+    //можно декомпозировать
     public class InputMouseService : IGameService, ITickable
     {
         private readonly PlayerInputService _playerInputService;
