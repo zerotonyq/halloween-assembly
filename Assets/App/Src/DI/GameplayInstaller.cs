@@ -4,6 +4,7 @@ using App.Core.SceneContainer;
 using App.Services;
 using App.Services.DayNightCycle;
 using App.Services.Ghosts.Assembly;
+using App.Services.Ghosts.Factory;
 using App.Services.Ghosts.Parts;
 using App.Services.Graveyard;
 using App.Services.Input;
@@ -29,7 +30,7 @@ namespace App.DI
             Container.BindInterfacesAndSelfTo<ISceneContainer>().FromInstance(sceneContainer).AsSingle();
             Container.BindInterfacesAndSelfTo<PlayerInputService>().AsSingle().NonLazy();
             Container.BindInterfacesAndSelfTo<SoulService>().AsSingle().NonLazy();
-         //   Container.BindInterfacesAndSelfTo<ghostfa>().AsSingle();
+            Container.BindInterfacesAndSelfTo<GhostFactory>().AsSingle();
             Container.BindInterfacesAndSelfTo<TokenFactory>().AsSingle();
             Container.BindInterfacesAndSelfTo<DayNightCycleService>().AsSingle();
             Container.BindInterfacesAndSelfTo<PauseService>().AsSingle().NonLazy();

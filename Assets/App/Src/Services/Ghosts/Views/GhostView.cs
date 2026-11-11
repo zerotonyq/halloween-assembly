@@ -33,8 +33,6 @@ namespace App.Services.Ghosts.Views
             {
                 slot.ToDefaults();
             }
-            
-            slots.Clear();
         }
     }
 }

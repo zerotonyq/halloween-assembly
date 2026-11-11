@@ -1,4 +1,5 @@
 ﻿using App.Services.Ghosts.Assembly;
+using App.Services.Path.Views;
 using App.Services.Tokens.Storage;
 using UnityEngine;
 
@@ -9,5 +10,6 @@ namespace App.Core.SceneContainer
         Transform GraveStartPoint { get; }
         TokenStorageView TokenStorageView { get; }
         GhostAssemblyView GhostAssemblyMahcine { get; }
+        PathRootView PathRoot { get; }
     }
 }

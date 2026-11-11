@@ -384,6 +384,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::App.Services.Ghosts.Entity.GhostPartView
   <PartType>k__BackingField: 2
+  <GhostType>k__BackingField: 4
 --- !u!1 &5591205158912080025
 GameObject:
   m_ObjectHideFlags: 0

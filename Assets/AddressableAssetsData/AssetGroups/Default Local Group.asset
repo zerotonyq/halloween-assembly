@@ -50,6 +50,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6e7c6cb42c743c04f84923b793f80927
+    m_Address: Assets/App/Prefabs/pathMarker.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7c67a56f5b9c74543b6634b35eca8943
     m_Address: Assets/App/Prefabs/tokenCellView.prefab
     m_ReadOnly: 0

@@ -23,7 +23,9 @@ namespace App.Services.Ghosts.Parts.Views
 
         public void ToDefaults()
         {
-            partType = PartType.None;
+            if (!_ghostPartView)
+                return;
+            
             _ghostPartView.transform.SetParent(null);
             _ghostPartView = null;
         }

@@ -16,7 +16,7 @@ namespace App.Services.Ghosts.Assembly
         
         public void Reset() => _tokens.Clear();
 
-        public bool Empty() => _tokens.Count != 0;
+        public bool Empty() => _tokens.Count == 0;
 
         public List<TokenRuntime> GetTokens() => _tokens.Values.ToList();
     }

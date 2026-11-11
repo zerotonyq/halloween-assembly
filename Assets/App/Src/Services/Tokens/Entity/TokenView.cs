@@ -36,11 +36,7 @@ namespace App.Services.Tokens.Entity
             Width = mainSpriteRenderer.bounds.size.x;
         }
 
-        public void Click()
-        {
-            Clicked?.Invoke();
-            Debug.Log("Clicked");
-        }
+        public void Click() => Clicked?.Invoke();
 
         public void Activate() => gameObject.SetActive(true);
 

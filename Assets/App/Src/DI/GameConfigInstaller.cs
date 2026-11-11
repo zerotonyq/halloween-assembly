@@ -4,6 +4,7 @@ using App.Services.Ghosts.Factory;
 using App.Services.Ghosts.Parts;
 using App.Services.Graveyard;
 using App.Services.Input.Mouse;
+using App.Services.Path;
 using App.Services.Tokens.Config;
 using App.Services.Tokens.Storage;
 using App.Services.UI.Hud;
@@ -23,6 +24,7 @@ namespace App.DI
         [SerializeField] private InputMouseServiceConfig inputMouseServiceConfig;
         [SerializeField] private GhostFactoryConfig ghostFactoryConfig;
         [SerializeField] private GhostPartFactoryConfig ghostPartFactoryConfig;
+        [SerializeField] private PathServiceConfig pathServiceConfig;
         public override void InstallBindings() 
             => Container.BindInstances(
                 tokenServiceConfig, 
@@ -32,6 +34,7 @@ namespace App.DI
                 tokenStorageConfig,
                 inputMouseServiceConfig,
                 ghostFactoryConfig,
-                ghostPartFactoryConfig);
+                ghostPartFactoryConfig,
+                pathServiceConfig);
     }
 }
