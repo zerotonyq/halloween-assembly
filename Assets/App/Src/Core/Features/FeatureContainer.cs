@@ -7,9 +7,9 @@ namespace App.Core.Features
 {
     public sealed class FeatureContainer
     {
-        private readonly Dictionary<Type, IFeature> _features = new();
+        private readonly Dictionary<Type, IFeatureHandler> _features = new();
 
-        public void Add(IFeature feature)
+        public void Add(IFeatureHandler feature)
         {
             if (_features.ContainsKey(feature.GetType()))
                 throw new FeatureAlreadyRegisteredException(feature.GetType());
@@ -17,7 +17,7 @@ namespace App.Core.Features
             _features.Add(feature.GetType(), feature);
         }
 
-        public void Remove(IFeature feature)
+        public void Remove(IFeatureHandler feature)
         {
             if (!_features.ContainsKey(feature.GetType()))
                 throw new FeatureNotFoundException();
@@ -25,7 +25,7 @@ namespace App.Core.Features
             _features.Remove(feature.GetType());
         }
 
-        public T Get<T>() where T : IFeature
+        public T Get<T>() where T : IFeatureHandler
         {
             if (!_features.ContainsKey(typeof(T)))
                 throw new FeatureNotFoundException();

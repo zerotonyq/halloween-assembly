@@ -105,13 +105,15 @@ namespace App.Services.Ghosts.Factory
 
         private async UniTask AddFeaturesToGhost(Ghost ghost)
         {
-            var mover = new MovementFeature(ghost.View.transform);
-            ghost.Features.Add(mover);
-
             var interactionView = ghost.Features.GetView<InteractionView>(ghost.View.gameObject);
             var pathDragFeature = await _pathService.CreateDragFeature();
             
             var createPathFeatureHandler = new CreatePathFeatureHandler(interactionView, pathDragFeature);
+            ghost.Features.Add(createPathFeatureHandler);
+
+            var movementFeatureHandler = new MovementFeatureHandler(ghost.View.transform);
+            ghost.Features.Add(movementFeatureHandler);
+            
         }
     }
 }

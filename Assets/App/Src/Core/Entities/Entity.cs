@@ -6,6 +6,7 @@ namespace App.Core.Entities
     {
         public T View { get; }
         public FeatureContainer Features { get; }
+        
 
         protected Entity(T view, FeatureContainer features = null)
         {

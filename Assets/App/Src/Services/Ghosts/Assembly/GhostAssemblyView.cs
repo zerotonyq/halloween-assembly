@@ -1,5 +1,6 @@
 ﻿using App.Services.Ghosts.Factory;
 using App.Services.Ghosts.Views;
+using App.Services.Movement.Features;
 using App.Services.Tokens.Entity;
 using App.Services.Tokens.Views;
 using UnityEngine;
@@ -27,7 +28,7 @@ namespace App.Services.Ghosts.Assembly
 
         public void Release(Ghost ghost)
         {
-            //TODO подвинуть в releasePlace.position 
+            ghost.Features.Get<MovementFeatureHandler>().Move(releasePlace.position);
             ghost.Activate();
         }
     }

@@ -1,4 +1,5 @@
-﻿using App.Services.Input.Mouse;
+﻿using System;
+using App.Services.Input.Mouse;
 using UnityEngine;
 
 namespace App.Common.Features.Views
@@ -8,7 +9,9 @@ namespace App.Common.Features.Views
     {
         public Transform Transform => transform;
         public bool IsDragging { get; private set; }
-        
+        public event Action<Vector3> Dragged;
+        public event Action StopDragged;
+
         public void StartDrag()
         {
             IsDragging = true;
@@ -17,11 +20,10 @@ namespace App.Common.Features.Views
         public void StopDrag()
         {
             IsDragging = false;
+            StopDragged?.Invoke();
         }
 
-        public void OnDrag()
-        {
-        }
+        public void OnDrag() => Dragged?.Invoke(Transform.position);
 
         public void Click()
         {
