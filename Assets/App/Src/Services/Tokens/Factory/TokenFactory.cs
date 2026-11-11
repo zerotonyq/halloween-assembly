@@ -1,5 +1,5 @@
 ﻿using App.Common;
-using App.Common.AssetLoader;
+using App.Core.AssetLoader;
 using App.Services._Base;
 using App.Services.Tokens.Config;
 using App.Services.Tokens.Entity;

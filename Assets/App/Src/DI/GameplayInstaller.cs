@@ -1,6 +1,6 @@
-﻿using App.Common.AssetLoader;
-using App.Common.SceneContainer;
+﻿using App.Core.AssetLoader;
 using App.Core.Pool;
+using App.Core.SceneContainer;
 using App.Services;
 using App.Services.DayNightCycle;
 using App.Services.Ghosts.Assembly;

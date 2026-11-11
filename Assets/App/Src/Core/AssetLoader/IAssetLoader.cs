@@ -1,7 +1,7 @@
 ﻿using Cysharp.Threading.Tasks;
 using UnityEngine.AddressableAssets;
 
-namespace App.Common.AssetLoader
+namespace App.Core.AssetLoader
 {
     public interface IAssetLoader
     {

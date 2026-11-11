@@ -1,5 +1,5 @@
 ﻿using System.Linq;
-using App.Common.AssetLoader;
+using App.Core.AssetLoader;
 using App.Core.Pool;
 using App.Services._Base;
 using App.Services.Ghosts.Enums;

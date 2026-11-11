@@ -1,10 +1,11 @@
 ﻿using System.Threading.Tasks;
+using App.Services.Path.Features;
 using Cysharp.Threading.Tasks;
 
 namespace App.Services.Path
 {
     public interface IPathService
     {
-        UniTask<PathMarker> GetMarker();
+        UniTask<CreatePathFeature> CreateDragFeature();
     }
 }

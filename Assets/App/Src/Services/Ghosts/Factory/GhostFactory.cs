@@ -1,10 +1,12 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using App.Common.AssetLoader;
-using App.Common.SceneContainer;
+using App.Common.Features.Views;
+using App.Core.AssetLoader;
 using App.Core.Pool;
+using App.Core.SceneContainer;
 using App.Services._Base;
 using App.Services.Ghosts.Assembly;
+using App.Services.Ghosts.Features.Handlers;
 using App.Services.Ghosts.Parts;
 using App.Services.Ghosts.Views;
 using App.Services.Movement.Features;
@@ -104,9 +106,12 @@ namespace App.Services.Ghosts.Factory
         private async UniTask AddFeaturesToGhost(Ghost ghost)
         {
             var mover = new MovementFeature(ghost.View.transform);
-            ghost.AddFeature(mover);
+            ghost.Features.Add(mover);
 
-            var marker = await _pathService.GetMarker();
+            var interactionView = ghost.Features.GetView<InteractionView>(ghost.View.gameObject);
+            var pathDragFeature = await _pathService.CreateDragFeature();
+            
+            var createPathFeatureHandler = new CreatePathFeatureHandler(interactionView, pathDragFeature);
         }
     }
 }

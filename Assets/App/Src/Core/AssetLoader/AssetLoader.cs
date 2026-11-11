@@ -3,7 +3,7 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-namespace App.Common.AssetLoader
+namespace App.Core.AssetLoader
 {
     public class AssetLoader : IAssetLoader
     {

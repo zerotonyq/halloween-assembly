@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Threading.Tasks;
-using App.Common.AssetLoader;
-using App.Common.SceneContainer;
+using App.Core.AssetLoader;
+using App.Core.SceneContainer;
 using App.Services.Graveyard;
 using App.Services.Graveyard.Entity;
 using App.Services.Souls;

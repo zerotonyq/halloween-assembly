@@ -2,7 +2,7 @@
 using App.Services.Tokens.Storage;
 using UnityEngine;
 
-namespace App.Common.SceneContainer
+namespace App.Core.SceneContainer
 {
     public class SceneContainer : MonoBehaviour, ISceneContainer
     {

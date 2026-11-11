@@ -1,4 +1,4 @@
-﻿using App.Common.AssetLoader;
+﻿using App.Core.AssetLoader;
 using App.Services._Base;
 using App.Services.Souls;
 using Cysharp.Threading.Tasks;

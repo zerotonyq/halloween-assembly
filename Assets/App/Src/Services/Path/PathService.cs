@@ -1,5 +1,6 @@
-﻿using App.Common.AssetLoader;
+﻿using App.Core.AssetLoader;
 using App.Services._Base;
+using App.Services.Path.Features;
 using App.Services.Path.Views;
 using Cysharp.Threading.Tasks;
 using Zenject;
@@ -18,13 +19,12 @@ namespace App.Services.Path
             _config = config;
         }
 
-        public async UniTask<PathMarker> GetMarker()
+        public async UniTask<CreatePathFeature> CreateDragFeature()
         {
-            var pathMarker = new PathMarker();
+            var createPathFeature =
+                new CreatePathFeature(await _assetLoader.InstantiateAsync<PathMarkerView>(_config.markerReference));
 
-            pathMarker.Construct(await _assetLoader.InstantiateAsync<PathMarkerView>(_config.markerReference));
-            
-            return pathMarker;
+            return createPathFeature;
         }
     }
 }

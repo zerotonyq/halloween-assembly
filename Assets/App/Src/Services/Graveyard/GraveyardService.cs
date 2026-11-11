@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using App.Common.AssetLoader;
-using App.Common.SceneContainer;
+using App.Core.AssetLoader;
+using App.Core.SceneContainer;
 using App.Services._Base;
 using App.Services.Graveyard.Entity;
 using App.Services.Souls;
