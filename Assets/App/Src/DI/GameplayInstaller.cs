@@ -42,6 +42,7 @@ namespace App.DI
             Container.BindInterfacesAndSelfTo<InputMouseService>().AsSingle();
             Container.BindInterfacesAndSelfTo<GhostPartFactory>().AsSingle();
             Container.BindInterfacesAndSelfTo<PathService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<CameraMouseInputService>().AsSingle();
             Container.Bind(typeof(Pool<>)).AsSingle();
             Container.Bind(typeof(KeyedPool<,>)).AsSingle();
         }

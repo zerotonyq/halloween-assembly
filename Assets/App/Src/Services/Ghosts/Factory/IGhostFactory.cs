@@ -6,5 +6,6 @@ namespace App.Services.Ghosts.Factory
     {
         bool AddTokenToAssembly(TokenRuntime token);
         void StartCreation();
+        Ghost CompleteCreation();
     }
 }

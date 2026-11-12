@@ -1,6 +1,7 @@
 ﻿using App.Services.Ghosts.Assembly;
 using App.Services.Path.Views;
 using App.Services.Tokens.Storage;
+using Unity.Cinemachine;
 using UnityEngine;
 
 namespace App.Core.SceneContainer
@@ -9,7 +10,9 @@ namespace App.Core.SceneContainer
     {
         Transform GraveStartPoint { get; }
         TokenStorageView TokenStorageView { get; }
-        GhostAssemblyView GhostAssemblyMahcine { get; }
+        GhostAssemblyMachineView GhostAssemblyMachine { get; }
         PathRootView PathRoot { get; }
+        Transform CameraTarget { get; }
+        CinemachineCamera Camera { get; }
     }
 }

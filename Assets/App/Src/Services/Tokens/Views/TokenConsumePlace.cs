@@ -7,10 +7,10 @@ namespace App.Services.Tokens.Views
     [RequireComponent(typeof(Collider2D))]
     public class TokenConsumePlace : MonoBehaviour
     {
-        private GhostAssemblyView _assemblyView;
+        private GhostAssemblyMachineView _assemblyMachineView;
 
-        public void Construct(GhostAssemblyView ghostAssemblyView) => _assemblyView = ghostAssemblyView;
+        public void Construct(GhostAssemblyMachineView ghostAssemblyMachineView) => _assemblyMachineView = ghostAssemblyMachineView;
 
-        public bool Consume(TokenRuntime token) => _assemblyView.TryAdd(token);
+        public bool Consume(TokenRuntime token) => _assemblyMachineView.TryAdd(token);
     }
 }

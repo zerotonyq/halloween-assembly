@@ -21,3 +21,4 @@ MonoBehaviour:
   ghostFactoryConfig: {fileID: 11400000, guid: cdfc084ba6d5c42498794b07af5779fa, type: 2}
   ghostPartFactoryConfig: {fileID: 11400000, guid: d4b61307d6f5a254bb9a9a314676860d, type: 2}
   pathServiceConfig: {fileID: 11400000, guid: 457a06348d57ace409a3897b664482dd, type: 2}
+  cameraMouseInputServiceConfig: {fileID: 11400000, guid: 9bb351979f6d1a64c96549598943d6de, type: 2}

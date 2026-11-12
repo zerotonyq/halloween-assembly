@@ -1,29 +1,27 @@
-using App.Common.Features.Views;
 using App.Core.AssetLoader;
 using App.Core.Pool;
 using App.Core.SceneContainer;
 using App.Services._Base;
 using App.Services.Ghosts.Assembly;
-using App.Services.Ghosts.Features.Handlers;
 using App.Services.Ghosts.Parts;
 using App.Services.Ghosts.Views;
 using App.Services.Movement.Features;
 using App.Services.Path;
 using App.Services.Tokens.Entity;
 using Cysharp.Threading.Tasks;
-using UnityEngine;
 using Zenject;
 
 namespace App.Services.Ghosts.Factory
 {
     public class GhostFactory : IGameService, IGhostFactory
     {
-        private readonly GhostAssembly _current;
+        private readonly GhostAssembly _currentAssembly;
         private readonly GhostFactoryConfig _config;
         private readonly IAssetLoader _assetLoader;
         private readonly GhostPartFactory _partFactory;
-        private readonly IPathService _pathService;
         private readonly Pool<Ghost> _pool;
+        private AssemblyStep _currentStep;
+        private Ghost _result;
 
         [Inject]
         public GhostFactory(
@@ -38,22 +36,26 @@ namespace App.Services.Ghosts.Factory
             _config = config;
             _assetLoader = assetLoader;
             _partFactory = partFactory;
-            _pathService = pathService;
-            
-            var machineView = sceneContainer.GhostAssemblyMahcine;
+
+            var machineView = sceneContainer.GhostAssemblyMachine;
             machineView.Construct(this);
-            _current = new(machineView);
+            _currentAssembly = new(machineView);
         }
 
-        public async UniTask InitializeAsync() => await FillPool();
+        public async UniTask InitializeAsync()
+        {
+            _currentStep = AssemblyStep.Editing;
+            await FillPool();
+        }
 
-        public bool AddTokenToAssembly(TokenRuntime token) => _current.AddToken(token);
+        public bool AddTokenToAssembly(TokenRuntime token) => _currentAssembly.AddToken(token);
 
         public void StartCreation()
         {
-            if (_current.Empty())
+            if (_currentAssembly.Empty() || _currentStep == AssemblyStep.Creating)
                 return;
 
+            _currentStep = AssemblyStep.Creating;
             CreateAsync().Forget();
         }
 
@@ -66,13 +68,25 @@ namespace App.Services.Ghosts.Factory
             
             await AddFeaturesToGhost(ghost);
 
-            _current.View.Release(ghost);
-            _current.Reset();
+            _result = ghost;
+            _currentStep = AssemblyStep.Created;
+        }
+
+        public Ghost CompleteCreation()
+        {
+            if (_result == null)
+                return null;
+            
+            var result = _result;
+            _currentAssembly.Reset();
+            _result = null;
+            _currentStep = AssemblyStep.Editing;
+            return result;
         }
 
         private async UniTask ConstructGhostFromCurrentAssembly(Ghost ghost)
         {
-            foreach (var token in _current.GetTokens())
+            foreach (var token in _currentAssembly.GetTokens())
             {
                 var part = await _partFactory.CreateFromToken(token);
                 ghost.AddPart(part);
@@ -92,7 +106,6 @@ namespace App.Services.Ghosts.Factory
         private async UniTask<Ghost> GetOrCreateGhost()
         {
             var ghost = _pool.Get() ?? await CreateGhost();
-
             return ghost;
         }
 
@@ -104,15 +117,16 @@ namespace App.Services.Ghosts.Factory
 
         private async UniTask AddFeaturesToGhost(Ghost ghost)
         {
-            var interactionView = ghost.Features.GetView<InteractionView>(ghost.View.gameObject);
-            var pathDragFeature = await _pathService.CreateDragFeature();
-            
-            var createPathFeatureHandler = new CreatePathFeatureHandler(interactionView, pathDragFeature);
-            ghost.Features.Add(createPathFeatureHandler);
-
             var movementFeatureHandler = new MovementFeatureHandler(ghost.View.transform);
             ghost.Features.Add(movementFeatureHandler);
             
         }
+    }
+
+    public enum AssemblyStep
+    {
+        Editing,
+        Creating,
+        Created
     }
 }

@@ -15,7 +15,6 @@ namespace App.Services.Ghosts.Features.Handlers
         {
             _view = view;
             _createPathFeature = createPathFeature;
-            
             _view.Dragged += _createPathFeature.UpdatePath;
         }
     }

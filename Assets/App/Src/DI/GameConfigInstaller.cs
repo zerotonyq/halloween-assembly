@@ -25,6 +25,7 @@ namespace App.DI
         [SerializeField] private GhostFactoryConfig ghostFactoryConfig;
         [SerializeField] private GhostPartFactoryConfig ghostPartFactoryConfig;
         [SerializeField] private PathServiceConfig pathServiceConfig;
+        [SerializeField] private CameraMouseInputServiceConfig cameraMouseInputServiceConfig;
         public override void InstallBindings() 
             => Container.BindInstances(
                 tokenServiceConfig, 
@@ -35,6 +36,7 @@ namespace App.DI
                 inputMouseServiceConfig,
                 ghostFactoryConfig,
                 ghostPartFactoryConfig,
-                pathServiceConfig);
+                pathServiceConfig,
+                cameraMouseInputServiceConfig);
     }
 }
