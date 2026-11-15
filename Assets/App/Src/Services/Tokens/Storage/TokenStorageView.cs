@@ -6,31 +6,41 @@ namespace App.Services.Tokens.Storage
 {
     public class TokenStorageView : MonoBehaviour
     {
-        private List<TokenStorageCellView> _cells = new();
         [SerializeField] private RectTransform screenAnchor;
         [SerializeField] private Transform anchor;
         [SerializeField] private RectTransform leftSide;
         [SerializeField] private RectTransform rightSide;
-        private float _width;
-        private int _startSortingOrder = 100;
-        private int _sortingOrderGap = 20;
-        private TokenStorageCellView _currentCell;
-        private Vector3 _startDragPosition;
+        [SerializeField] private float cellScale;
+        
         private TokenStorage _storage;
+        private readonly List<TokenStorageCellView> _cells = new();
+        private TokenStorageCellView _currentCell;
+        
+        private readonly int _startSortingOrder = 100;
+        private readonly int _sortingOrderGap = 20;
+        private Vector3 _startDragPosition;
+        private float _width;
+        private float _startSize;
+        private Camera _camera;
 
         public void Construct(TokenStorage storage)
         {
+            _camera =  Camera.main!;
             _storage = storage;
-            var cam = Camera.main!;
-            anchor.transform.localPosition = cam.transform.InverseTransformPoint(screenAnchor.position);
-            var leftLocalPoint = anchor.InverseTransformPoint(leftSide.position);
-            var rightLocalPoint = anchor.InverseTransformPoint(rightSide.position);
-            _width = Mathf.Abs(rightLocalPoint.x - leftLocalPoint.x);
+            _startSize = _camera.orthographicSize; 
+            _width = Mathf.Abs(anchor.transform.InverseTransformPoint(leftSide.transform.position).x - anchor.transform.InverseTransformPoint(rightSide.transform.position).x);
+        }
+
+        public void UpdateAnchor()
+        {
+            anchor.transform.localPosition = _camera.transform.InverseTransformPoint(screenAnchor.transform.position);
+            anchor.transform.localScale = Vector3.one * (_camera.orthographicSize / _startSize);
         }
 
         public void AddCell(TokenStorageCellView cellView)
         {
             cellView.transform.SetParent(anchor);
+            cellView.transform.localScale = Vector3.one * cellScale;
             cellView.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
             _cells.Add(cellView);
             UpdateTransforms();
@@ -49,19 +59,18 @@ namespace App.Services.Tokens.Storage
             UpdateCellColliders();
             UpdateSortingOrders();
         }
-
+        
         public void UpdateTransforms()
         {
             if (_cells.Count == 0)
                 return;
 
             var spacing = GetSpacing();
-            var start = anchor.InverseTransformPoint(anchor.transform.position -
-                                                     Vector3.right * (_cells.Count - 1) * spacing / 2f);
+            var start = -Vector3.right * ((_cells.Count - 1) * spacing) / 2f;
 
             for (var i = 0; i < _cells.Count; i++)
             {
-                _cells[i].MoveLocally(start + Vector3.right * spacing * i);
+                _cells[i].MoveLocally(start + Vector3.right * (spacing * i));
                 _cells[i].Token.View.SetSortingOrder(_startSortingOrder - i * _sortingOrderGap);
             }
         }
@@ -88,8 +97,7 @@ namespace App.Services.Tokens.Storage
             if (_cells.Count == 0)
                 return;
             
-            var overlapLength = _cells[0].Token.View.Width - GetSpacing();
-
+            var overlapLength = _cells[0].Token.View.Width * cellScale - GetSpacing();
             if (overlapLength < 0)
                 overlapLength = 0;
 
@@ -147,8 +155,11 @@ namespace App.Services.Tokens.Storage
             _currentCell = null;
         }
 
-        public void OnDrag() =>
+        public void OnDrag()
+        {
             _currentCell.Token.View.Scale(IsFarFromStartDragPoint() ? ScaleType.Scene : ScaleType.Inventory);
+            _currentCell.transform.localScale = (IsFarFromStartDragPoint() ? Vector3.one : Vector3.one * cellScale);
+        }
 
         private bool IsFarFromStartDragPoint() =>
             (_currentCell.transform.position - _startDragPosition).sqrMagnitude > 1;

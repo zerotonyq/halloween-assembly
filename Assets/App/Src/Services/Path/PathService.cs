@@ -1,4 +1,4 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
 using App.Core.AssetLoader;
 using App.Core.SceneContainer;
 using App.Services._Base;
@@ -14,8 +14,7 @@ namespace App.Services.Path
     {
         private readonly IAssetLoader _assetLoader;
         private readonly PathServiceConfig _config;
-        private readonly ISceneContainer _sceneContainer;
-        private readonly PathRootView _pathRoot;
+        private readonly PathFinder _pathFinder;
 
         [Inject]
         public PathService(
@@ -25,30 +24,25 @@ namespace App.Services.Path
         {
             _assetLoader = assetLoader;
             _config = config;
-            _sceneContainer = sceneContainer;
-            _pathRoot = sceneContainer.PathRoot;
+            _pathFinder = new PathFinder();
+            _pathFinder.Setup(sceneContainer.Graph.Nodes);
         }
 
-        public Vector3 GetClosestPoint(Vector3 position)
+        public Vector3 GetClosestPositionOnGraph(Vector3 position) => _pathFinder.GetClosestPositionOnGraph(position);
+
+        public Stack<Vector3> FindPath(Vector3 start, Vector3 end)
         {
-            var minDistanceSqrMagnitude = float.MaxValue;
-            var candidate = _pathRoot.PathMarkers[0];
-            foreach (var marker in _pathRoot.PathMarkers)
-            {
-                if (!((position - marker.transform.position).sqrMagnitude <
-                      minDistanceSqrMagnitude * minDistanceSqrMagnitude)) continue;
-                
-                minDistanceSqrMagnitude = (position - marker.transform.position).sqrMagnitude;
-                candidate = marker;
-            }
+            var closestPositionToStart = _pathFinder.GetClosestPositionOnGraph(start);
+            var closestPositionToEnd = _pathFinder.GetClosestPositionOnGraph(end);
 
-            return candidate.transform.position;
+            return _pathFinder.FindPath(closestPositionToStart, closestPositionToEnd);
         }
 
-        public async UniTask<CreatePathFeature> CreateDragFeature()
+        public async UniTask<CreatePathFeature> CreatePathFeature()
         {
             var createPathFeature =
-                new CreatePathFeature(await _assetLoader.InstantiateAsync<PathMarkerView>(_config.markerReference),
+                new CreatePathFeature(
+                    await _assetLoader.InstantiateAsync<PathTargetMarkerView>(_config.markerReference),
                     this);
 
             return createPathFeature;

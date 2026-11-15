@@ -2,6 +2,7 @@
 using App.Core.AssetLoader;
 using App.Core.SceneContainer;
 using App.Services._Base;
+using App.Services.Input.Mouse;
 using App.Services.Tokens.Entity;
 using Cysharp.Threading.Tasks;
 using Zenject;
@@ -16,13 +17,16 @@ namespace App.Services.Tokens.Storage
         private readonly TokenStorageView _tokenStorageView;
 
         [Inject]
-        public TokenStorage(ISceneContainer sceneContainer, TokenStorageConfig config, IAssetLoader assetLoader)
+        public TokenStorage(ISceneContainer sceneContainer, TokenStorageConfig config, IAssetLoader assetLoader, CameraMouseInputService mouseInputService)
         {
             _config = config;
             _assetLoader = assetLoader;
             _tokenStorageView = sceneContainer.TokenStorageView;
             _tokenStorageView.Construct(this);
+            mouseInputService.ZoomUpdated += OnZoomUpdated;
         }
+
+        private void OnZoomUpdated() => _tokenStorageView.UpdateAnchor();
 
         public async UniTask InitializeAsync() => await FillCellPool(_config.startCellCount);
 

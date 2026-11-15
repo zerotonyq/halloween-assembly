@@ -1,6 +1,6 @@
-﻿using App.Core.SceneContainer;
+﻿using System;
+using App.Core.SceneContainer;
 using App.Services._Base;
-using PrimeTween;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,6 +10,7 @@ namespace App.Services.Input.Mouse
 {
     public class CameraMouseInputService : IGameService, ILateTickable
     {
+        public event Action ZoomUpdated;
         private readonly CinemachineCamera _camera;
         private readonly PlayerInputActions _inputActions;
         private readonly CameraMouseInputServiceConfig _config;
@@ -66,6 +67,7 @@ namespace App.Services.Input.Mouse
             _elapsed += Time.deltaTime;
 
             _camera.Lens.OrthographicSize = EaseZoom();
+            ZoomUpdated?.Invoke();
         }
 
         private float EaseZoom()

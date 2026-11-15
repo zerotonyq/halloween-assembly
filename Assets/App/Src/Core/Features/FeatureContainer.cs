@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using App.Core.Features.Exceptions;
+using App.Services.Update;
 using UnityEngine;
+using Zenject;
 
 namespace App.Core.Features
 {
-    public sealed class FeatureContainer
+    public sealed class FeatureContainer : ITickable
     {
         private readonly Dictionary<Type, IFeatureHandler> _features = new();
 
@@ -33,7 +35,18 @@ namespace App.Core.Features
             return (T)_features[typeof(T)];
         }
 
-        public TView GetView<TView>(GameObject target) where TView : MonoBehaviour => 
+        public TView GetView<TView>(GameObject target) where TView : MonoBehaviour =>
             target.GetComponentInChildren<TView>() ?? throw new FeatureNotFoundException();
+
+        public void Tick()
+        {
+            foreach (var featuresValue in _features.Values)
+            {
+                if (featuresValue is not IDependTickable tickable)
+                    continue;
+                
+                tickable.Tick();
+            }
+        }
     }
 }

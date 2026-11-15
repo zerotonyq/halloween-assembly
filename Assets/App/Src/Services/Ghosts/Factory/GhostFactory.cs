@@ -1,3 +1,4 @@
+using App.Common.Features.Views;
 using App.Core.AssetLoader;
 using App.Core.Pool;
 using App.Core.SceneContainer;
@@ -7,7 +8,9 @@ using App.Services.Ghosts.Parts;
 using App.Services.Ghosts.Views;
 using App.Services.Movement.Features;
 using App.Services.Path;
+using App.Services.Path.Features;
 using App.Services.Tokens.Entity;
+using App.Services.Update;
 using Cysharp.Threading.Tasks;
 using Zenject;
 
@@ -20,6 +23,8 @@ namespace App.Services.Ghosts.Factory
         private readonly IAssetLoader _assetLoader;
         private readonly GhostPartFactory _partFactory;
         private readonly Pool<Ghost> _pool;
+        private readonly IPathService _pathService;
+        private readonly UpdateService _updateService;
         private AssemblyStep _currentStep;
         private Ghost _result;
 
@@ -30,12 +35,15 @@ namespace App.Services.Ghosts.Factory
             IAssetLoader assetLoader,
             GhostPartFactory partFactory,
             IPathService pathService,
+            UpdateService updateService,
             Pool<Ghost> pool)
         {
             _pool = pool;
             _config = config;
             _assetLoader = assetLoader;
             _partFactory = partFactory;
+            _pathService = pathService;
+            _updateService = updateService;
 
             var machineView = sceneContainer.GhostAssemblyMachine;
             machineView.Construct(this);
@@ -63,10 +71,12 @@ namespace App.Services.Ghosts.Factory
         {
             var ghost = await GetOrCreateGhost();
             ghost.ToDefaults();
-            
+
             await ConstructGhostFromCurrentAssembly(ghost);
-            
+
             await AddFeaturesToGhost(ghost);
+
+            _updateService.AddTickable(TickGroup.Entities, ghost);
 
             _result = ghost;
             _currentStep = AssemblyStep.Created;
@@ -76,7 +86,7 @@ namespace App.Services.Ghosts.Factory
         {
             if (_result == null)
                 return null;
-            
+
             var result = _result;
             _currentAssembly.Reset();
             _result = null;
@@ -117,9 +127,14 @@ namespace App.Services.Ghosts.Factory
 
         private async UniTask AddFeaturesToGhost(Ghost ghost)
         {
-            var movementFeatureHandler = new MovementFeatureHandler(ghost.View.transform);
-            ghost.Features.Add(movementFeatureHandler);
-            
+            var pathMovementFeatureHandler =
+                new PathMovementFeatureHandler(new TargetMovementFeature(ghost.View.transform));
+            ghost.Features.Add(pathMovementFeatureHandler);
+
+            var interaction = ghost.Features.GetView<InteractionView>(ghost.View.gameObject);
+            var pathFeature = await _pathService.CreatePathFeature();
+            var createPathFeature = new CreatePathFeatureHandler(interaction, pathFeature, pathMovementFeatureHandler);
+            ghost.Features.Add(createPathFeature);
         }
     }
 

@@ -1,8 +1,9 @@
 ﻿using App.Core.Features;
+using App.Services.Update;
 
 namespace App.Core.Entities
 {
-    public abstract class Entity<T> : IEntity, IActivatable, IResetable where T : IView
+    public abstract class Entity<T> : IEntity, IActivatable, IResetable, IDependTickable where T : IView
     {
         public T View { get; }
         public FeatureContainer Features { get; }
@@ -22,6 +23,11 @@ namespace App.Core.Entities
 
         public virtual void Deactivate() => View.Deactivate();
 
-        public virtual void ToDefaults() => View.ToDefaults();
+        public virtual void ToDefaults()
+        {
+            View.ToDefaults();
+        }
+
+        public void Tick() => Features.Tick();
     }
 }

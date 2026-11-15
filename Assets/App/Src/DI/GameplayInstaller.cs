@@ -3,7 +3,6 @@ using App.Core.Pool;
 using App.Core.SceneContainer;
 using App.Services;
 using App.Services.DayNightCycle;
-using App.Services.Ghosts.Assembly;
 using App.Services.Ghosts.Factory;
 using App.Services.Ghosts.Parts;
 using App.Services.Graveyard;
@@ -15,6 +14,8 @@ using App.Services.Souls;
 using App.Services.Tokens.Factory;
 using App.Services.Tokens.Storage;
 using App.Services.UI.Hud;
+using App.Services.Update;
+using PrimeTween;
 using UnityEngine;
 using Zenject;
 
@@ -25,7 +26,8 @@ namespace App.DI
         [SerializeField] private SceneContainer sceneContainer;
         
         public override void InstallBindings()
-        {
+        { 
+            PrimeTweenConfig.warnEndValueEqualsCurrent = false;
             DontDestroyOnLoad(this);
             Container.BindInterfacesAndSelfTo<ISceneContainer>().FromInstance(sceneContainer).AsSingle();
             Container.BindInterfacesAndSelfTo<PlayerInputService>().AsSingle().NonLazy();
@@ -43,6 +45,7 @@ namespace App.DI
             Container.BindInterfacesAndSelfTo<GhostPartFactory>().AsSingle();
             Container.BindInterfacesAndSelfTo<PathService>().AsSingle();
             Container.BindInterfacesAndSelfTo<CameraMouseInputService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<UpdateService>().AsSingle();
             Container.Bind(typeof(Pool<>)).AsSingle();
             Container.Bind(typeof(KeyedPool<,>)).AsSingle();
         }

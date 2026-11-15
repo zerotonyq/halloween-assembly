@@ -20,8 +20,8 @@ namespace App.Common.Features.Views
         public void StopDrag()
         {
             IsDragging = false;
-            StopDragged?.Invoke();
             Transform.localPosition = Vector3.zero;
+            StopDragged?.Invoke();
         }
 
         public void OnDrag() => Dragged?.Invoke(Transform.position);

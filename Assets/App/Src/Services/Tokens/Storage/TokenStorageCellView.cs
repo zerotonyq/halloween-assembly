@@ -30,7 +30,7 @@ namespace App.Services.Tokens.Storage
             Token.View.transform.SetParent(transform);
             Token.View.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         }
-        
+
         public TokenRuntime DetachToken()
         {
             var token = Token;
@@ -42,8 +42,8 @@ namespace App.Services.Tokens.Storage
 
         public void AdjustSize(float overlapLength)
         {
-            boundBox.size = new Vector2(_startWidth - overlapLength, boundBox.size.y);
-            boundBox.offset = new Vector2(-overlapLength / 2, 0f);
+            boundBox.size = new Vector2(_startWidth - overlapLength / transform.localScale.x, boundBox.size.y);
+            boundBox.offset = new Vector2(-overlapLength / transform.localScale.x / 2f, 0f);
         }
 
         public void EnterHover() => _storageView.HighlightCell(this);

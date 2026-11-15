@@ -4,6 +4,7 @@ using App.Services.Ghosts.Views;
 using App.Core.Entities;
 using App.Core.Features;
 using App.Core.Pool;
+using App.Services.Update;
 
 namespace App.Services.Ghosts
 {

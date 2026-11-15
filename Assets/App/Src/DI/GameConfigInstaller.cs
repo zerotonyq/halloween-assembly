@@ -1,5 +1,4 @@
 ﻿using App.Services.DayNightCycle;
-using App.Services.Ghosts.Assembly;
 using App.Services.Ghosts.Factory;
 using App.Services.Ghosts.Parts;
 using App.Services.Graveyard;
